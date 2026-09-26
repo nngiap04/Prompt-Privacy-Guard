@@ -4,6 +4,17 @@ Chrome Extension (Manifest V3) phát hiện và che dữ liệu nhạy cảm (CC
 email, API key, **tên người / tổ chức / địa danh**, từ điển tuỳ chỉnh) trong prompt trước khi gửi
 cho ChatGPT / Claude / Gemini, rồi tự động khôi phục giá trị gốc trong phần hiển thị của câu trả lời.
 
+**Nhóm thực hiện:** Nguyễn Nguyên Giáp, Dương Minh Hoàng, Nông Đức Kiệt
+**Giảng viên hướng dẫn:** Ts. Nguyễn Trọng Phúc
+**Tài liệu thiết kế:** xem `SDS_Nhom09.pdf` trong repo để biết kiến trúc chi tiết.
+
+## Yêu cầu hệ thống
+
+- Trình duyệt nhân Chromium (Chrome, Edge, Brave, Opera) hỗ trợ đầy đủ Manifest V3 và
+  Offscreen Documents API — khuyến nghị Chrome bản mới nhất.
+- Python 3 (chỉ để chạy `http.server` khi test độc lập ở mục 2 và 4 bên dưới; không cần
+  cho việc cài đặt/sử dụng extension thật).
+
 Không cần bước build — nạp thẳng thư mục này vào Chrome ở dạng **Load unpacked**.
 
 ## 1. Cài đặt extension
@@ -18,8 +29,8 @@ Không cần bước build — nạp thẳng thư mục này vào Chrome ở d�
 
 ## 2. Test nhanh không cần tài khoản LLM (khuyến nghị)
 
-```powershell
-cd "c:\Users\Giap Ngu\Pictures\prompt-privacy-guard\ppg\test"
+```bash
+cd ppg/test
 python -m http.server 8000
 ```
 
@@ -59,8 +70,8 @@ Bỏ chọn mục muốn giữ nguyên, còn lại bấm **Che & Gửi**. Khung 
 
 ## 4. Kiểm tra riêng mô hình NER (demo standalone)
 
-```powershell
-cd "c:\Users\Giap Ngu\Pictures\prompt-privacy-guard\ppg\ner-electra-onnx"
+```bash
+cd ppg/ner-electra-onnx
 python -m http.server 8081
 ```
 
@@ -110,3 +121,16 @@ ppg/
   chuyển heuristic (vẫn có PERSON/ORG/LOCATION).
 - Selector DOM ChatGPT/Claude/Gemini cần bảo trì khi UI đổi.
 - `MappingStore` chỉ tồn tại trong phiên tab (không lưu dữ liệu gốc lâu dài).
+
+## 9. Tài liệu tham khảo
+
+- [Chrome Extensions – Manifest V3](https://developer.chrome.com/docs/extensions/)
+- [Chrome Extensions – Offscreen Documents API](https://developer.chrome.com/docs/extensions/reference/api/offscreen)
+- [Transformers.js](https://huggingface.co/docs/transformers.js)
+- [libphonenumber (Google)](https://github.com/google/libphonenumber)
+- Mô hình NER: [NlpHUST/ner-vietnamese-electra-base](https://huggingface.co/NlpHUST/ner-vietnamese-electra-base)
+
+## Giấy phép
+
+Dự án phục vụ mục đích học tập trong khuôn khổ môn học, chưa phát hành công khai dưới giấy phép
+mã nguồn mở cụ thể.
