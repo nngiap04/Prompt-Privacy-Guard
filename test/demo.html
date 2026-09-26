@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Demo test — Prompt Privacy Guard</title>
+  <style>
+    body { font-family: sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; }
+    textarea { width: 100%; height: 140px; font-size: 15px; padding: 10px; }
+    button { margin-top: 10px; padding: 10px 18px; font-size: 15px; cursor: pointer; }
+    #response { margin-top: 24px; padding: 14px; background: #f1f5f9; border-radius: 8px; min-height: 60px; }
+    .hint { color: #64748b; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1>Trang demo (giả lập AI chat)</h1>
+  <p class="hint">
+    Dùng trang này để test extension mà không cần vào ChatGPT/Claude thật.
+    Mở bằng <code>python3 -m http.server 8000</code> trong thư mục <code>test/</code> rồi truy cập
+    <code>http://localhost:8000/demo.html</code> (extension chỉ chạy trên http/https, không chạy trên file://).
+  </p>
+
+  <textarea id="prompt-input" placeholder="Thử gõ: CCCD của tôi là 001199012345. Anh Nguyễn Văn A ở Hà Nội làm việc tại Tập đoàn Viettel."></textarea>
+  <br />
+  <button type="button" id="send-btn" data-ppg-send="true">Gửi</button>
+
+  <div id="response"></div>
+
+  <script>
+    // Giả lập AI: trả lời lại đúng nội dung đã gửi, có kèm token nếu đã bị che,
+    // để kiểm tra ResponseWatcher khôi phục đúng giá trị gốc.
+    document.getElementById('send-btn').addEventListener('click', () => {
+      const text = document.getElementById('prompt-input').value;
+      const responseBox = document.getElementById('response');
+      const p = document.createElement('p');
+      p.textContent = 'AI đã nhận: ' + text;
+      responseBox.appendChild(p);
+    });
+  </script>
+</body>
+</html>

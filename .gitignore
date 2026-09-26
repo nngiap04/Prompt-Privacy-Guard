@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Log & cache
+*.log
+npm-debug.log*
+.cache/
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Biến môi trường (nếu có)
+.env
+.env.local

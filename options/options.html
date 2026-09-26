@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Prompt Privacy Guard — Cài đặt</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="wrap">
+    <h1>Prompt Privacy Guard</h1>
+    <p class="subtitle">Cấu hình bảo vệ dữ liệu nhạy cảm khi trò chuyện với AI.</p>
+
+    <section class="card">
+      <label class="row">
+        <span>Bật bảo vệ</span>
+        <input type="checkbox" id="enabled" />
+      </label>
+
+      <label class="row">
+        <span>Vùng ưu tiên (ảnh hưởng đến kiểm tra CCCD/SĐT)</span>
+        <select id="region">
+          <option value="VN">Việt Nam</option>
+          <option value="US">Hoa Kỳ</option>
+          <option value="GLOBAL">Toàn cầu</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>Loại dữ liệu cần phát hiện (Lớp 1)</h2>
+      <label class="row"><span>Số thẻ thanh toán</span><input type="checkbox" id="rule-creditCard" /></label>
+      <label class="row"><span>CCCD / CMND</span><input type="checkbox" id="rule-nationalId" /></label>
+      <label class="row"><span>Số điện thoại</span><input type="checkbox" id="rule-phone" /></label>
+      <label class="row"><span>Email</span><input type="checkbox" id="rule-email" /></label>
+      <label class="row"><span>API key / secret</span><input type="checkbox" id="rule-apiKey" /></label>
+    </section>
+
+    <section class="card">
+      <h2>Nhận diện tên riêng (Lớp 2)</h2>
+      <p class="hint">Phát hiện tên người (PERSON), tổ chức (ORGANIZATION), địa danh (LOCATION) bằng mô hình Electra ONNX; nếu mô hình lỗi sẽ dùng heuristic dự phòng.</p>
+      <label class="row">
+        <span>Bật nhận diện tên người / tổ chức / địa danh</span>
+        <input type="checkbox" id="nerEnabled" />
+      </label>
+      <label class="row">
+        <span>Dùng mô hình ONNX (Offscreen)</span>
+        <input type="checkbox" id="nerUseMl" />
+      </label>
+      <label class="row">
+        <span>Ngưỡng tin cậy (<span id="thresholdValue">0.5</span>)</span>
+        <input type="range" id="nerThreshold" min="0" max="1" step="0.05" />
+      </label>
+      <label class="row">
+        <span>Độ dài prompt tối đa được quét (ký tự)</span>
+        <input type="number" id="maxPromptLength" min="100" step="100" />
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>Từ điển tuỳ chỉnh (Lớp 3)</h2>
+      <p class="hint">Mỗi dòng một từ/cụm từ luôn cần che (tên dự án, mã khách hàng nội bộ...).</p>
+      <textarea id="customLexicon" rows="5" placeholder="Ví dụ:&#10;Dự án Phượng Hoàng&#10;KH-00219"></textarea>
+    </section>
+
+    <section class="card">
+      <h2>Trang bị tắt bảo vệ</h2>
+      <p class="hint">Mỗi dòng một domain, ví dụ: claude.ai</p>
+      <textarea id="disabledSites" rows="3" placeholder="claude.ai"></textarea>
+    </section>
+
+    <section class="card">
+      <h2>Nhật ký (chỉ lưu loại dữ liệu, không lưu nội dung gốc)</h2>
+      <label class="row">
+        <span>Số ngày lưu nhật ký</span>
+        <input type="number" id="logRetentionDays" min="1" max="365" />
+      </label>
+      <button id="viewLogsBtn" class="secondary">Xem 20 mục gần nhất</button>
+      <button id="clearLogsBtn" class="secondary danger">Xoá toàn bộ nhật ký</button>
+      <div id="logsOutput"></div>
+    </section>
+
+    <div class="actions">
+      <button id="saveBtn" class="primary">Lưu cài đặt</button>
+      <button id="resetBtn" class="secondary">Khôi phục mặc định</button>
+      <span id="saveStatus"></span>
+    </div>
+  </main>
+
+  <script src="../config/config-service.js"></script>
+  <script src="../config/log-service.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

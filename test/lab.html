@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>PPG — Test Lớp 1 &amp; Lớp 2</title>
+  <style>
+    body { font-family: sans-serif; max-width: 680px; margin: 40px auto; padding: 0 16px; }
+    textarea { width: 100%; height: 150px; font-size: 15px; padding: 10px; box-sizing: border-box; }
+    button { margin-top: 10px; padding: 10px 18px; font-size: 15px; cursor: pointer; }
+    #response { margin-top: 24px; padding: 14px; background: #f1f5f9; border-radius: 8px; min-height: 60px; }
+    .hint { color: #64748b; font-size: 13px; line-height: 1.5; }
+    code { background: #e2e8f0; padding: 1px 4px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Test Lớp 1 &amp; Lớp 2 (trong extension)</h1>
+  <p class="hint">
+    Trang này chạy <b>cùng mã</b> với content script, không cần localhost.
+    Dán prompt → <b>Gửi</b> → phải hiện hộp thoại xác nhận rồi che thành
+    <code>⟦TYPE_n⟧</code>.
+  </p>
+
+  <textarea id="prompt-input">CCCD của tôi là 001199012345, gọi 0987654321 hoặc email a@gmail.com.
+Anh Nguyễn Văn Trung ở Hà Nội làm việc tại Tập đoàn Viettel.
+Thẻ: 4111 1111 1111 1111</textarea>
+  <br />
+  <button type="button" id="send-btn" data-ppg-send="true">Gửi</button>
+  <div id="response"></div>
+
+  <script src="../config/config-service.js"></script>
+  <script src="../config/log-service.js"></script>
+  <script src="../detection/rule-engine.js"></script>
+  <script src="../detection/lexicon-engine.js"></script>
+  <script src="../detection/ner-engine.js"></script>
+  <script src="../detection/orchestrator.js"></script>
+  <script src="../masking/mapping-store.js"></script>
+  <script src="../masking/masking-service.js"></script>
+  <script src="../response/response-watcher.js"></script>
+  <script src="../ui/confirm-dialog.js"></script>
+  <script src="../content/site-adapters.js"></script>
+  <script src="../content/content-script.js"></script>
+  <script>
+    document.getElementById('send-btn').addEventListener('click', () => {
+      const text = document.getElementById('prompt-input').value;
+      const responseBox = document.getElementById('response');
+      const p = document.createElement('p');
+      p.textContent = 'AI đã nhận: ' + text;
+      responseBox.appendChild(p);
+    });
+  </script>
+</body>
+</html>
